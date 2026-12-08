@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark light;
+  --graphite: #151613;
+  --paper: #f3f1e9;
+  --ink: #181915;
+  --lime: #c8fa3e;
+  --on-dark: #f5f3ed;
+  --muted-dark: #bcbeb2;
+  --muted-light: #565850;
+  --line-dark: #3c4138;
+  --line-light: #d5d5ca;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--graphite); color: var(--on-dark); }
+img { display: block; max-inline-size: 100%; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.wrap { width: min(100% - 72px, 1260px); margin-inline: auto; }
+.skip { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; transform: translateY(-150%); padding: 10px 16px; color: var(--ink); background: var(--lime); }
+.skip:focus { transform: none; }
+.bar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line-dark); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted-dark); font-size: .875rem; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(28px, 5vw, 78px); padding-block: clamp(40px, 7vw, 96px) clamp(42px, 6vw, 80px); }
+.version { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; font-size: .875rem; color: var(--muted-dark); }
+.version span { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+h1, h2, p, dl, figure { margin: 0; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 680; line-height: 1.05; letter-spacing: -.064em; }
+h2 { font-size: clamp(1.65rem, 2.8vw, 2.35rem); line-height: 1.13; font-weight: 650; letter-spacing: -.035em; }
+.lead { color: var(--muted-dark); font-size: 1.125rem; line-height: 1.55; margin-block: 20px 24px; max-width: 34ch; }
+.download { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding: 10px 19px; border-radius: 50px; background: var(--lime); color: var(--ink); text-decoration: none; font-weight: 700; transition: background-color 150ms ease; }
+.download:hover { background: #ddff83; }
+.download:focus-visible { outline-color: var(--lime); }
+.download span { font-size: 1.3em; line-height: 1; }
+.installer { margin-block: 10px 16px; color: var(--muted-dark); font-size: .875rem; }
+.release-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .9rem; }
+.text-link { display: inline-flex; gap: 6px; align-items: baseline; text-underline-offset: 4px; font-weight: 600; }
+.text-link:hover { text-decoration-thickness: 2px; }
+.preview img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line-dark); }
+figcaption { margin-top: 10px; font-size: .8125rem; color: var(--muted-dark); }
+.details { background: var(--paper); color: var(--ink); color-scheme: light; }
+.details-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 6vw, 86px); padding-block: 52px; }
+.rows { margin-top: 20px; }
+.rows div { border-top: 1px solid var(--line-light); padding-block: 12px; }
+dt { margin-bottom: 4px; font-weight: 650; }
+dd { margin: 0; color: var(--muted-light); line-height: 1.5; }
+.feedback { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 42px; }
+.feedback p { margin-top: 8px; color: var(--muted-dark); line-height: 1.5; }
+.feedback a { flex: none; }
+
+@media (max-width: 840px) {
+  .wrap { width: min(100% - 40px, 640px); }
+  .hero, .details-grid { grid-template-columns: 1fr; }
+  .hero { gap: 30px; }
+  h1 { font-size: clamp(2.45rem, 8vw, 4.1rem); }
+}
+@media (max-width: 480px) {
+  .bar { min-height: 68px; }
+  .bar nav { justify-content: flex-end; text-align: right; }
+  .bar img { width: 88px; height: auto; }
+  .feedback { flex-direction: column; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .download { transition: none; }
+}
